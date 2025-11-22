@@ -4,44 +4,91 @@ sidebar_position: 1
 
 # Tutorial Intro
 
-Let's discover **Docusaurus in less than 5 minutes**.
+Let's get your **Java project running in less than 5 minutes**.
 
 ## Getting Started
 
-Get started by **creating a new site**.
+First, make sure you have an IDE installed.
 
-Or **try Docusaurus immediately** with **[docusaurus.new](https://docusaurus.new)**.
+### Install your IDE
+
+From the **Fiserv Software Center**, install one of the following:
+
+- **Visual Studio Code**
+- **IntelliJ IDEA Community or Ultimate**
+
+Either IDE works for Java development—you can pick the one you prefer.
 
 ### What you'll need
 
-- [Node.js](https://nodejs.org/en/download/) version 20.0 or above:
-  - When installing Node.js, you are recommended to check all checkboxes related to dependencies.
+- **Java 21**  
+  Download from the Fiserv Software Center or install the latest LTS JDK available.
 
-## Generate a new site
+- **Maven 3.9+**  
+  Maven is used to build and run the project.
 
-Generate a new Docusaurus site using the **classic template**.
+- **Git**  
+  Your workstation usually comes with Git pre-installed. If not, install it from the Software Center.
 
-The classic template will automatically be added to your project after you run the command:
+## Clone the project
 
-```bash
-npm init docusaurus@latest my-website classic
-```
+Start by cloning the project repository.
 
-You can type this command into Command Prompt, Powershell, Terminal, or any other integrated terminal of your code editor.
-
-The command also installs all necessary dependencies you need to run Docusaurus.
-
-## Start your site
-
-Run the development server:
+Use the placeholder URL below and replace it with the real repository URL provided by your team:
 
 ```bash
-cd my-website
-npm run start
+git clone https://your-placeholder-repo-url.com/project.git
+````
+
+After cloning:
+
+```bash
+cd project
 ```
 
-The `cd` command changes the directory you're working with. In order to work with your newly created Docusaurus site, you'll need to navigate the terminal there.
+## Build the project
 
-The `npm run start` command builds your website locally and serves it through a development server, ready for you to view at http://localhost:3000/.
+Use **Maven** to download dependencies and compile the application:
 
-Open `docs/intro.md` (this page) and edit some lines: the site **reloads automatically** and displays your changes.
+```bash
+mvn clean install
+```
+
+This command will:
+
+* Download all project dependencies
+* Compile the Java code
+* Run unit tests (if available)
+* Produce a build artifact
+
+## Run the project
+
+Start the application using Maven:
+
+```bash
+mvn spring-boot:run
+```
+
+Or, if the project is not Spring Boot–based:
+
+```bash
+mvn exec:java
+```
+
+Once running, you’ll see logs in your terminal.
+If the project exposes endpoints, they will typically be available at:
+
+```
+http://localhost:8080/
+```
+
+## Edit the code
+
+Open the project in your IDE:
+
+* In **VS Code**, choose *File > Open Folder*
+* In **IntelliJ**, choose *File > Open*
+
+As soon as you modify any Java file, the IDE or Maven will automatically recompile incrementally.
+
+You're ready to start coding!
