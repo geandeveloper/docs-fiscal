@@ -21,3 +21,14 @@
   --ifm-color-primary-lightest: #fcccaf;
   --docusaurus-highlighted-code-line-bg: rgba(255, 165, 0, 0.3);
 }
+
+
+:root .custom-banner {
+  background: #ffffff; 
+  color: var(--ifm-font-color-base);
+}
+
+[data-theme='dark'] .custom-banner {
+  background: #1a1a1a;
+  color: var(--ifm-font-color-base);
+}
