@@ -11,36 +11,39 @@ type FeatureItem = {
 
 const FeatureList: FeatureItem[] = [
   {
-    title: 'Easy to Use',
+    title: 'Easy Integration',
     Svg: require('@site/static/img/undraw_docusaurus_mountain.svg').default,
     description: (
       <>
-        Docusaurus was designed from the ground up to be easily installed and
-        used to get your website up and running quickly.
+        Our Fiscal API was designed to seamlessly integrate with both Senior
+        and SGS. Connect your systems quickly with minimal configuration.
       </>
     ),
   },
   {
-    title: 'Focus on What Matters',
+    title: 'Focus on Fiscal Operations',
     Svg: require('@site/static/img/undraw_docusaurus_tree.svg').default,
     description: (
       <>
-        Docusaurus lets you focus on your docs, and we&apos;ll do the chores. Go
-        ahead and move your docs into the <code>docs</code> directory.
+        The platform abstracts the fiscal complexity, letting your team focus
+        on business rules. Submit data and we handle the invoice generation
+        workflow end-to-end.
       </>
     ),
   },
   {
-    title: 'Powered by React',
+    title: 'Easy to Maintain',
     Svg: require('@site/static/img/undraw_docusaurus_react.svg').default,
     description: (
       <>
-        Extend or customize your website layout by reusing React. Docusaurus can
-        be extended while reusing the same header and footer.
+        Built with a clean architecture and reusable components, the integration
+        layer is simple to extend and maintain, ensuring long-term stability for
+        your fiscal processes.
       </>
     ),
   },
 ];
+
 
 function Feature({title, Svg, description}: FeatureItem) {
   return (

@@ -1,12 +1,12 @@
-import {themes as prismThemes} from 'prism-react-renderer';
-import type {Config} from '@docusaurus/types';
+import { themes as prismThemes } from 'prism-react-renderer';
+import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
 const config: Config = {
   title: 'Fiscal API',
-  tagline: 'Dinosaurs are cool',
+  tagline: 'Powered by Billing Squad • Fiserv',
   favicon: 'img/favicon.ico',
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
@@ -22,8 +22,8 @@ const config: Config = {
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
-  organizationName: 'facebook', // Usually your GitHub org/user name.
-  projectName: 'docusaurus', // Usually your repo name.
+  organizationName: 'fiserv', // Usually your GitHub org/user name.
+  projectName: 'fiscal-api', // Usually your repo name.
 
   onBrokenLinks: 'throw',
 
@@ -77,7 +77,7 @@ const config: Config = {
     navbar: {
       title: 'Fiscal API',
       logo: {
-        alt: 'My Site Logo',
+        alt: 'Fiscal API Logo',
         src: 'img/logo.svg',
       },
       items: [
@@ -85,12 +85,16 @@ const config: Config = {
           type: 'docSidebar',
           sidebarId: 'tutorialSidebar',
           position: 'left',
-          label: 'Tutorial',
+          label: 'Contribute',
         },
-        {to: '/blog', label: 'Blog', position: 'left'},
+        { 
+          to: '/blog', 
+          label: 'Integrate', 
+          position: 'left' 
+        },
         {
           href: 'https://github.com/facebook/docusaurus',
-          label: 'GitHub',
+          label: 'GitLab',
           position: 'right',
         },
       ],
@@ -102,7 +106,11 @@ const config: Config = {
           title: 'Docs',
           items: [
             {
-              label: 'Tutorial',
+              label: 'Contribute',
+              to: '/docs/intro',
+            },
+            {
+              label: 'Integrate',
               to: '/docs/intro',
             },
           ],
@@ -138,7 +146,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} My Project, Inc. Built with Docusaurus.`,
+      copyright: `Copyright © ${new Date().getFullYear()} Fiserv, Inc. Built with Docusaurus.`,
     },
     prism: {
       theme: prismThemes.github,
