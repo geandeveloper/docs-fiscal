@@ -5,6 +5,10 @@ import type * as Preset from '@docusaurus/preset-classic';
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
 const config: Config = {
+  markdown: {
+    mermaid: true,
+  },
+  themes: ['@docusaurus/theme-mermaid'],
   title: 'Fiscal API',
   tagline: 'Powered by Billing Squad • Fiserv',
   favicon: 'img/favicon.ico',
@@ -87,10 +91,10 @@ const config: Config = {
           position: 'left',
           label: 'Contribute',
         },
-        { 
-          to: '/blog', 
-          label: 'Integrate', 
-          position: 'left' 
+        {
+          to: '/blog',
+          label: 'Integrate',
+          position: 'left'
         },
         {
           href: 'https://github.com/facebook/docusaurus',
@@ -114,37 +118,7 @@ const config: Config = {
               to: '/docs/intro',
             },
           ],
-        },
-        {
-          title: 'Community',
-          items: [
-            {
-              label: 'Stack Overflow',
-              href: 'https://stackoverflow.com/questions/tagged/docusaurus',
-            },
-            {
-              label: 'Discord',
-              href: 'https://discordapp.com/invite/docusaurus',
-            },
-            {
-              label: 'X',
-              href: 'https://x.com/docusaurus',
-            },
-          ],
-        },
-        {
-          title: 'More',
-          items: [
-            {
-              label: 'Blog',
-              to: '/blog',
-            },
-            {
-              label: 'GitHub',
-              href: 'https://github.com/facebook/docusaurus',
-            },
-          ],
-        },
+        }
       ],
       copyright: `Copyright © ${new Date().getFullYear()} Fiserv, Inc. Built with Docusaurus.`,
     },

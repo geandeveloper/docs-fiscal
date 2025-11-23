@@ -1,0 +1,97 @@
+---
+sidebar_position: 1
+title: 🧩 Flow Overview
+pagination_prev: null
+pagination_next: null
+---
+
+import DocCardList from '@theme/DocCardList';
+import {useCurrentSidebarCategory} from '@docusaurus/theme-common';
+
+Represents the end-to-end request lifecycle in the Fiscal API.
+```mermaid
+flowchart LR
+
+%% Lanes
+subgraph API["🧩 API"]
+    A[📥 Request]
+    B[🧭 Handler]
+end
+
+subgraph UC["🧭 Use Case"]
+    C{{🔎 Validation}}
+    D[▶️ Execute]
+    E[📄 Get Data]
+    F[💾 Save]
+    G[📢 Publish]
+end
+
+subgraph INT["🔗 Integration"]
+    I[🌐 Integration Service]
+end
+
+subgraph DB["🗄️ Database"]
+    K[🔍 Repository]
+    H[(📚 Store)]
+end
+
+subgraph BUS["⚙️ Event Handler"]
+    J[📨 Event]
+    L[🔧 Handler]
+end
+
+
+%% Valid flow
+A --> B --> C
+C -->|Valid| D
+C -->|Invalid| X[400 Error]
+
+D --> E
+E --> I
+
+E --> F --> H --> K
+
+F --> G --> J --> L
+
+G --> Y[201 Created]
+
+
+```
+### **1. API Layer**
+The lifecycle begins when the API receives a **Request**, which is forwarded to a **Handler**.  
+The handler is responsible for mapping input data and triggering the appropriate **Use Case**.
+
+### **2. Use Case Layer**
+This layer contains the core business logic and follows these steps:
+
+- **Validation**  
+  Validates the incoming request.  
+  - If validation fails → returns a **400** error.  
+  - If valid → continues to execution.
+
+- **Execute**  
+  Main business logic. Determines what needs to be retrieved or persisted.
+
+- **Get → Save → Bus**  
+  - **Get** retrieves required data from the database.  
+  - **Save** persists the processed information.  
+  - **Bus** publishes an event or message to notify other systems.
+
+Upon successful completion, the API returns a **201** response.
+
+### **3. Integration Layer**
+Certain operations performed during **Save** may require communication with external or internal systems, handled in the **Integration** component.
+
+### **4. Database Layer**
+The **Get** operation retrieves or verifies any necessary data from the **Database** before persisting.
+
+### **5. Bus Layer**
+After saving, the **Bus** publishes an **Event**.  
+This event triggers downstream processes in other systems or services.
+
+---
+
+
+## Explore the documentation
+
+<DocCardList items={useCurrentSidebarCategory().items} />
