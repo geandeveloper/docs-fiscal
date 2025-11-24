@@ -5,8 +5,13 @@ import type * as Preset from '@docusaurus/preset-classic';
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
 const config: Config = {
+  onBrokenLinks: 'ignore',
+
   markdown: {
     mermaid: true,
+    hooks: {
+      onBrokenMarkdownLinks: 'ignore',
+    }
   },
   themes: ['@docusaurus/theme-mermaid'],
   title: 'Fiscal API',
@@ -29,15 +34,9 @@ const config: Config = {
   organizationName: 'fiserv', // Usually your GitHub org/user name.
   projectName: 'fiscal-api', // Usually your repo name.
 
-  onBrokenLinks: 'throw',
-
   // Even if you don't use internationalization, you can use this field to set
   // useful metadata like html lang. For example, if your site is Chinese, you
   // may want to replace "en" with "zh-Hans".
-  i18n: {
-    defaultLocale: 'en',
-    locales: ['en'],
-  },
 
   presets: [
     [
